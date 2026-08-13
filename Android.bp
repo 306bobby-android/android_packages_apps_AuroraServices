@@ -14,16 +14,15 @@
 // limitations under the License.
 //
 
-// Builds the privileged service only. The upstream Gradle app also ships a dashboard
-// UI built on Epoxy, Flexbox and quickpermissions-kotlin, none of which exist as Soong
-// modules; the UI is only a status/statistics screen, so the ROM build leaves it out
-// and installs a headless service. Build the Gradle project if you want the full app.
 android_app {
     name: "AuroraServices",
 
+    // app/src/main/java/android/content/pm/ holds stand-ins for the hidden
+    // IPackageInstallObserver / IPackageDeleteObserver interfaces, which are not on
+    // the compile classpath. At runtime the bootclasspath copies win, so these only
+    // ever satisfy the compiler.
     srcs: [
-        "app/src/main/java/com/aurora/services/PrivilegedService.kt",
-        "app/src/main/java/com/aurora/services/data/**/*.kt",
+        "app/src/main/java/**/*.kt",
         "app/src/main/aidl/**/*.aidl",
     ],
 
@@ -31,12 +30,8 @@ android_app {
         local_include_dirs: ["app/src/main/aidl"],
     },
 
-    // app/src/main/java/android/content/pm/ holds hand-written stand-ins for the hidden
-    // IPackageInstallObserver / IPackageDeleteObserver interfaces. Building against the
-    // platform gives us the real ones, and keeping both would be a redeclaration, so
-    // those files are deliberately outside the globs above.
-    manifest: "aosp/AndroidManifest.xml",
-    resource_dirs: ["aosp/res"],
+    manifest: "app/src/main/AndroidManifest.xml",
+    resource_dirs: ["app/src/main/res"],
 
     platform_apis: true,
     certificate: "platform",
@@ -46,7 +41,6 @@ android_app {
     static_libs: [
         "androidx.annotation_annotation",
         "androidx.core_core-ktx",
-        "androidx.appcompat_appcompat",
         "gson",
     ],
 

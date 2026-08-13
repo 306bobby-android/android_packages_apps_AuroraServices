@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     versionCode/versionName are declared here because Soong has no Gradle
+     defaultConfig to read them from; AGP overrides them from app/build.gradle.
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.aurora.services">
+    package="com.aurora.services"
+    android:versionCode="11"
+    android:versionName="1.1.1">
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
@@ -15,10 +21,10 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
+    <!-- Privileged; granted through privapp-permissions-com.aurora.services.xml. -->
     <uses-permission
         android:name="android.permission.INSTALL_PACKAGES"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.DELETE_PACKAGES"
         tools:ignore="ProtectedPermissions" />
@@ -26,13 +32,15 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
+    <!-- No activities and so no theme: this is a headless privileged service. The icon
+         and label are kept only so the package is identifiable in Settings. -->
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:requestLegacyExternalStorage="true"
-        android:theme="@style/AppTheme">
+        android:requestLegacyExternalStorage="true">
 
+        <!-- Callers are gated by AccessProvider's allow-list, not by a permission. -->
         <service
             android:name=".PrivilegedService"
             android:enabled="true"
@@ -44,15 +52,5 @@
             </intent-filter>
         </service>
 
-        <activity android:name=".view.ui.activities.AuroraActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-        <activity android:name=".view.ui.activities.StatisticsActivity" />
     </application>
 </manifest>

@@ -2,12 +2,11 @@ package com.aurora.services.data.utils
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.aurora.services.BuildConfig
 
 object PrefUtil {
 
     private fun getPrefs(context: Context): SharedPreferences {
-        return context.getSharedPreferences(BuildConfig.APPLICATION_ID, Context.MODE_PRIVATE)
+        return context.getSharedPreferences(context.packageName, Context.MODE_PRIVATE)
     }
 
     fun putString(context: Context, key: String, value: String) {

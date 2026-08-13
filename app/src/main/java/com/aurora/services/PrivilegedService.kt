@@ -204,7 +204,7 @@ class PrivilegedService : Service() {
 
                         packageManager.setInstallerPackageName(
                             packageName,
-                            BuildConfig.APPLICATION_ID
+                            this@PrivilegedService.packageName
                         )
 
                         val intent = Intent(ACTION_UNINSTALL)
