@@ -16,6 +16,7 @@
 
 package com.aurora.services;
 
+import android.net.Uri;
 import com.aurora.services.IPrivilegedCallback;
 
 interface IPrivilegedService {
