@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+
+     Minimal resources for the in-tree build. app/src/main/res is not used here: its
+     theme inherits from Theme.MaterialComponents and its layouts reference Epoxy and
+     Flexbox views, none of which the headless service build links against.
+-->
+<resources>
+    <string name="app_name">Aurora Services</string>
+</resources>

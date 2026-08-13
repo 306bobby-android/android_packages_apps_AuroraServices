@@ -1,0 +1,68 @@
+//
+// Copyright (C) 2026 crDroid Android Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+// Builds the privileged service only. The upstream Gradle app also ships a dashboard
+// UI built on Epoxy, Flexbox and quickpermissions-kotlin, none of which exist as Soong
+// modules; the UI is only a status/statistics screen, so the ROM build leaves it out
+// and installs a headless service. Build the Gradle project if you want the full app.
+android_app {
+    name: "AuroraServices",
+
+    srcs: [
+        "app/src/main/java/com/aurora/services/PrivilegedService.kt",
+        "app/src/main/java/com/aurora/services/data/**/*.kt",
+        "app/src/main/aidl/**/*.aidl",
+    ],
+
+    aidl: {
+        local_include_dirs: ["app/src/main/aidl"],
+    },
+
+    // app/src/main/java/android/content/pm/ holds hand-written stand-ins for the hidden
+    // IPackageInstallObserver / IPackageDeleteObserver interfaces. Building against the
+    // platform gives us the real ones, and keeping both would be a redeclaration, so
+    // those files are deliberately outside the globs above.
+    manifest: "aosp/AndroidManifest.xml",
+    resource_dirs: ["aosp/res"],
+
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+
+    static_libs: [
+        "androidx.annotation_annotation",
+        "androidx.core_core-ktx",
+        "androidx.appcompat_appcompat",
+        "gson",
+    ],
+
+    optimize: {
+        enabled: false,
+    },
+
+    required: [
+        "privapp-permissions-com.aurora.services",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-com.aurora.services",
+    sub_dir: "permissions",
+    src: "privapp-permissions-com.aurora.services.xml",
+    filename_from_src: true,
+    system_ext_specific: true,
+}

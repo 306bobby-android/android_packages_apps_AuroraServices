@@ -40,7 +40,6 @@ import com.aurora.services.data.utils.Log
 import com.aurora.services.data.utils.Util
 import com.aurora.services.data.utils.extensions.isDeviceOwner
 import com.aurora.services.data.utils.extensions.isGranted
-import org.apache.commons.io.IOUtils
 import java.io.*
 import java.lang.reflect.Method
 import java.util.*
@@ -340,12 +339,12 @@ class PrivilegedService : Service() {
                 -1
             )
 
-            IOUtils.copy(inputStream, outputStream)
+            inputStream!!.copyTo(outputStream)
 
             session.fsync(outputStream)
 
-            IOUtils.close(inputStream)
-            IOUtils.close(outputStream)
+            inputStream.close()
+            outputStream.close()
 
             // Create a PendingIntent and use it to generate the IntentSender
             val intent = Intent(ACTION_INSTALL)
@@ -370,7 +369,7 @@ class PrivilegedService : Service() {
                 PackageInstaller.STATUS_FAILURE
             )
         } finally {
-            IOUtils.close(session)
+            runCatching { session.close() }
         }
     }
 
@@ -402,12 +401,12 @@ class PrivilegedService : Service() {
                     -1
                 )
 
-                IOUtils.copy(inputStream, outputStream)
+                inputStream!!.copyTo(outputStream)
 
                 session.fsync(outputStream)
 
-                IOUtils.close(inputStream)
-                IOUtils.close(outputStream)
+                inputStream.close()
+                outputStream.close()
             }
 
             val intent = Intent(ACTION_INSTALL)
